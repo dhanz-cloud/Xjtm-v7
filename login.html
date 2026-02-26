@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --loading-primary-color: #00FFFF; 
+            --loading-glow-color: #00FFFF;
+            --input-bg: #1b222c; 
+            --neon-blue: #3b82f6; 
+            --neon-glow: rgba(59, 130, 246, 0.8);
+            --btn-gradient: linear-gradient(90deg, #2563eb, #7c3aed); 
+        }
+        
+        body {
+            background-image: url(''); 
+            background-color: #000000;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            color: #ffffff;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); 
+            z-index: 1;
+        }
+
+        /* ================================================= */
+        /* LOADING SCREEN (DENGAN FOTO) */
+        /* ================================================= */
+        .loading-screen {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000000;
+            z-index: 9999; 
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .video-frame {
+            width: 90%;
+            max-width: 450px; 
+            aspect-ratio: 16 / 9; 
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px var(--loading-glow-color);
+            border: 2px solid var(--loading-primary-color);
+        }
+
+        #loadingImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .loading-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2em;
+            color: #fff;
+            text-shadow: 0 0 10px var(--loading-glow-color);
+        }
+
+        /* ================================================= */
+        /* UI LOGIN */
+        /* ================================================= */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            background-color: rgba(13, 17, 23, 0.95); 
+            padding: 50px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            color: var(--neon-blue); 
+            font-size: 1.2em;
+            z-index: 3;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 16px 16px 16px 50px; 
+            border: 2px solid var(--neon-blue);
+            background-color: var(--input-bg);
+            color: #ffffff;
+            border-radius: 20px; 
+            box-sizing: border-box;
+            outline: none;
+            /* Efek Cahaya Memutari Kotak */
+            box-shadow: 0 0 10px var(--neon-glow);
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 20px #00FFFF;
+            border-color: #00FFFF;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--btn-gradient); 
+            color: #ffffff; 
+            font-weight: 600;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            /* Efek Cahaya Memutari Tombol */
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.6);
+            transition: 0.8s;
+        }
+
+        .login-button:hover {
+            box-shadow: 0 0 25px #00FFFF;
+        }
+
+        .video-top {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 2px solid var(--neon-blue);
+        }
+        .video-top video { width: 100%; display: block; }
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundMusic" loop>
+        <source src="https://files.catbox.moe/0fexsl.mp4" type="audio/mp4">
+    </audio>
+
+    <div id="loadingScreen" class="loading-screen">
+        <div class="video-frame">
+            <img id="loadingImage" src="https://files.catbox.moe/1unink.jpg" alt="Loading...">
+        </div>
+        <div class="loading-text">Xjtm-Crasher</div>
+    </div>
+
+    <div class="video-top">
+        <video id="loginVideo" src="https://files.catbox.moe/u41oyu.mp4" muted loop autoplay playsinline></video>
+    </div>
+
+    <div class="login-container">
+        <h2 style="font-family: 'Press Start 2P'; color: #2563eb; font-size: 20px; margin-bottom: 25px;">WELCOME BACK</h2>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="PASSWORD" required>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button">
+                <i class="fas fa-rocket"></i> LOGIN
+            </button>
+        </form>
+
+        <a href="buy_account.html" style="display:block; margin-top:25px; color:#94a3b8; text-decoration:none; font-size:12px; font-family:'Press Start 2P';">Buy Account</a>
+    </div>
+
+    <script>
+        const music = document.getElementById('backgroundMusic');
+        const video = document.getElementById('loginVideo');
+        const loading = document.getElementById('loadingScreen');
+
+        // Mainkan musik saat klik pertama
+        document.body.addEventListener('click', () => {
+            music.play();
+            video.play();
+        }, { once: true });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            loading.style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
